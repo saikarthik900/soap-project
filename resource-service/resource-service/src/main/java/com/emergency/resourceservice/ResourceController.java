@@ -1,0 +1,6 @@
+package com.emergency.resourceservice;
+import java.util.List; import org.springframework.http.HttpStatus; import org.springframework.web.bind.annotation.*;
+@RestController @RequestMapping("/resources") public class ResourceController { private final ResourceService service; public ResourceController(ResourceService service){this.service=service;}
+@GetMapping public List<Resource> all(){return service.findAll();} @GetMapping("/{id}") public Resource one(@PathVariable Long id){return service.findById(id);} @PostMapping @ResponseStatus(HttpStatus.CREATED) public Resource create(@RequestBody Resource item){item.setId(null); return service.save(item);} @PutMapping("/{id}") public Resource update(@PathVariable Long id,@RequestBody Resource item){item.setId(id); service.findById(id); return service.save(item);} @DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT) public void delete(@PathVariable Long id){service.delete(id);}
+@GetMapping("/health-message") public String message(){return "Resource Service is running successfully!";}
+}

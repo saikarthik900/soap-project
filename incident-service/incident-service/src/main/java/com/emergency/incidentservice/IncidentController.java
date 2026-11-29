@@ -1,0 +1,6 @@
+package com.emergency.incidentservice;
+import java.util.List; import org.springframework.http.HttpStatus; import org.springframework.web.bind.annotation.*;
+@RestController @RequestMapping("/incidents") public class IncidentController { private final IncidentService service; public IncidentController(IncidentService service){this.service=service;}
+@GetMapping public List<Incident> all(){return service.findAll();} @GetMapping("/{id}") public Incident one(@PathVariable Long id){return service.findById(id);} @PostMapping @ResponseStatus(HttpStatus.CREATED) public Incident create(@RequestBody Incident item){item.setId(null); return service.save(item);} @PutMapping("/{id}") public Incident update(@PathVariable Long id,@RequestBody Incident item){item.setId(id); service.findById(id); return service.save(item);} @DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT) public void delete(@PathVariable Long id){service.delete(id);}
+@GetMapping("/health-message") public String message(){return "Incident Service is running successfully!";}
+}
